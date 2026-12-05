@@ -25,6 +25,11 @@ jobs:
         # "highest" is what a fresh `composer require` gives a user today.
         # The library has no runtime dependencies, so this only moves the dev
         # tools, but it still catches a PHPUnit lower bound that is too low.
+        # PHPUnit is "^12.5.8 || ^13.0" and 13 needs PHP 8.4, so "highest" on
+        # 8.4+ runs PHPUnit 13 while 8.3 and every "lowest" job run 12.5:
+        # the suite and phpunit.xml.dist have to work on both. The floor is
+        # 12.5.8 because older releases have CVE-2026-24765, and Composer 2.9+
+        # will not install them anyway, so "lowest" could never test them.
         dependencies: [ lowest, highest ]
 
     steps:
