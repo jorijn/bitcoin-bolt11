@@ -27,4 +27,4 @@ jobs:
     steps:
       # Pinned to a commit rather than a tag because this job holds a token that
       # can write tags and releases; Dependabot keeps the pin up to date.
-      - uses: googleapis/release-please-action@45996ed1f6d02564a971a2fa1b5860e934307cf7 # v5.0.0
+      - uses: googleapis/release-please-action@27f1e904f8f8f51ba798e71484ab92895a74d0dc # v5.0.4
